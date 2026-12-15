@@ -43,12 +43,12 @@ pipeline {
                 expression { params.RUNTEST }
             }
             steps{
-                bat 'dotnet test --verbosity normal'
+                bat 'make pruebas'
             }
         }
         stage ('Publicacion de artefacto'){
             steps{
-                bat 'dotnet publish --configuration Release --output publish'
+                bat 'make publicar'
                 archiveArtifacts artifacts: 'publish/**', followSymlinks: false
             }
         }
