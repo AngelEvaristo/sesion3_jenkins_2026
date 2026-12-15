@@ -12,9 +12,25 @@ pipeline {
         DOTNET_VERSION = "9.0"
     }
     stages {
-        stage ('Restore paquets'){
+        stage('Restore Dependencies') {
             steps {
-                dotnetrestore solution: 'MyMinimapApi.sln'
+                dotnetrestore solution: 'MyMinimalApi.sln'
+            }
+        }
+        stage('Build') {
+            steps {
+                dotnetbuild solution: 'MyMinimalApi.sln', configuration: 'Release'
+            }
+        }
+        stage('Test') {
+            steps {
+                dotnettest solution: 'MyMinimalApi.sln', configuration: 'Release'
+            }
+        }
+        stage('Publish') {
+            steps {
+                dotnetpublish solution: 'MyMinimalApi.sln', configuration: 'Release', outputdir: 'publish'
+                archiveArtifacts artifacts: 'publish/**', fingerprint: true
             }
         }
     }
