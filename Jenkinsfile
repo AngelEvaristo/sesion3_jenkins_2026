@@ -13,7 +13,7 @@ pipeline {
     }
     
     stages {
-        stage('Load remote pipeline')
+        stage('Load remote pipeline') {
             steps {
                 script {
                     dir('sesion4_jenkins_remote'){checkout([$class: 'GitSCM', branches: [[name: '*/main']], userRemoteConfigs: [[url: 'https://github.com/AngelEvaristo/sesion4_jenkins_remote.git', credentialsId: 'AEGITHUB']]]) }
@@ -21,5 +21,6 @@ pipeline {
                     buildandtest.call('jenkins_test_sesion4') 
                 }
             }
+        }    
     }
 }
