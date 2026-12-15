@@ -2,6 +2,10 @@ pipeline {
     agent {
         label 'windowsslave'
     }
+
+    parameters {
+        choice(name: 'BRANCH', choices: ['main','develop'], description: 'seleccionar rama')
+    }
     
     environment {
         DOTNET_VERSION = "9.0"
@@ -10,7 +14,7 @@ pipeline {
     stages {
         stage('Clone from github'){
             steps {
-                checkout scmGit(branches: [[name: '*/main']], extensions: [], userRemoteConfigs: [[credentialsId: 'AEGITHUB', url: 'https://github.com/AngelEvaristo/sesion3_jenkins_2026.git']])
+                checkout scmGit(branches: [[name: '*/${params.BRANCH}']], extensions: [], userRemoteConfigs: [[credentialsId: 'AEGITHUB', url: 'https://github.com/AngelEvaristo/sesion3_jenkins_2026.git']])
             }
         }
         stage('Prepara entorno'){
