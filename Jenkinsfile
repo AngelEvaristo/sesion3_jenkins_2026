@@ -1,3 +1,5 @@
+@library('shared-library-2026@main')
+
 pipeline {
     agent any
 
@@ -9,16 +11,23 @@ pipeline {
     environment {
         DOTNET_VERSION = "9.0"
     }
-    
     stages {
-        stage('Load remote pipeline') {
+        stage ('Restore paquets'){
             steps {
-                script {
-                    dir('sesion4_jenkins_remote'){checkout([$class: 'GitSCM', branches: [[name: '*/main']], userRemoteConfigs: [[url: 'https://github.com/AngelEvaristo/sesion4_jenkins_remote.git', credentialsId: 'AEGITHUB']]]) }
-                    def buildandtest = load 'sesion4_jenkins_remote/pipelines/buildandtest.groovy'
-                    buildandtest.call('jenkins_test_sesion4') 
-                }
+                dotnetrestore solution: 'MyMinimapApi.sln'
             }
-        }    
+        }
     }
+    
+    // stages {
+    //     stage('Load remote pipeline') {
+    //         steps {
+    //             script {
+    //                 dir('sesion4_jenkins_remote'){checkout([$class: 'GitSCM', branches: [[name: '*/main']], userRemoteConfigs: [[url: 'https://github.com/AngelEvaristo/sesion4_jenkins_remote.git', credentialsId: 'AEGITHUB']]]) }
+    //                 def buildandtest = load 'sesion4_jenkins_remote/pipelines/buildandtest.groovy'
+    //                 buildandtest.call('jenkins_test_sesion4') 
+    //             }
+    //         }
+    //     }    
+    // }
 }
