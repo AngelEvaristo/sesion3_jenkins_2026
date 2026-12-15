@@ -30,12 +30,12 @@ pipeline {
         }
         stage('Restaurar paquetes'){
             steps{
-                bat 'dotnet restore'
+                bat 'make restore'
             }
         }
         stage('Compilacion de aplicaion'){
             steps{
-                bat 'dotnet build --configuration Release'
+                bat 'make build'
             }
         }
         stage('Ejeucion de test'){
