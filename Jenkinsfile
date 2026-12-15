@@ -14,7 +14,7 @@ pipeline {
     stages {
         stage('Clone from github'){
             steps {
-                checkout scmGit(branches: [[name: '*/${params.BRANCH}']], extensions: [], userRemoteConfigs: [[credentialsId: 'AEGITHUB', url: 'https://github.com/AngelEvaristo/sesion3_jenkins_2026.git']])
+                checkout scmGit(branches: [[name: "*/${params.BRANCH}"]], extensions: [], userRemoteConfigs: [[credentialsId: 'AEGITHUB', url: 'https://github.com/AngelEvaristo/sesion3_jenkins_2026.git']])
             }
         }
         stage('Prepara entorno'){
