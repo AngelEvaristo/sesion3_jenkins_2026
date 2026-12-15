@@ -1,4 +1,4 @@
-@library('shared-library-2026@main') _
+@Library('shared-library-2026@main') _
 
 pipeline {
     agent any
