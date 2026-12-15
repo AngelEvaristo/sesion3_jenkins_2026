@@ -1,7 +1,5 @@
 pipeline {
-    agent {
-        label 'windowsslave'
-    }
+    agent any
 
     parameters {
         choice(name: 'BRANCH', choices: ['main','develop'], description: 'seleccionar rama')
