@@ -13,44 +13,16 @@ pipeline {
     }
     
     stages {
-        stage('Clone from github'){
-            steps {
-                checkout scmGit(branches: [[name: "*/${params.BRANCH}"]], extensions: [], userRemoteConfigs: [[credentialsId: 'AEGITHUB', url: 'https://github.com/AngelEvaristo/sesion3_jenkins_2026.git']])
-            }
-        }
-        stage('Prepara entorno'){
+        stage('Load remote pipeline')
             steps {
                 script {
-                    echo " Validando versiones de dotnet"
-                    bat """
-                        dotnet --version 
-                    """
+                    dir('sesion4_jenkins_remote'){
+                        checkout([$class: 'GitSCM', branches: [[name: '*/main']], userRemoteConfigs: [[url: 'https://github.com/AngelEvaristo/sesion4_jenkins_remote.git', credentialsId: 'AEGITHUB']]]) 
+                    }
+                    def buildandtest = load 'sesion4_jenkins_remote/pipelines/buildandtest.groovy'
+                    buildandtest.call('jenkins_test_sesion4') 
+
                 }
             }
-        }
-        stage('Restaurar paquetes'){
-            steps{
-                bat 'make restore'
-            }
-        }
-        stage('Compilacion de aplicaion'){
-            steps{
-                bat 'make build'
-            }
-        }
-        stage('Ejeucion de test'){
-            when {
-                expression { params.RUNTEST }
-            }
-            steps{
-                bat 'make pruebas'
-            }
-        }
-        stage ('Publicacion de artefacto'){
-            steps{
-                bat 'make publicar'
-                archiveArtifacts artifacts: 'publish/**', followSymlinks: false
-            }
-        }
     }
 }
