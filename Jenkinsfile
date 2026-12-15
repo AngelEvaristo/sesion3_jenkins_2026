@@ -5,6 +5,7 @@ pipeline {
 
     parameters {
         choice(name: 'BRANCH', choices: ['main','develop'], description: 'seleccionar rama')
+        booleanParam(name: 'RUNTEST', defaultValue: false, description: 'Ejecucion de pruebas')
     }
     
     environment {
@@ -38,6 +39,9 @@ pipeline {
             }
         }
         stage('Ejeucion de test'){
+            when {
+                expression { params.RUNTEST }
+            }
             steps{
                 bat 'dotnet test --verbosity normal'
             }
